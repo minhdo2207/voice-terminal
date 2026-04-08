@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+*.egg-info/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Jupyter
+.ipynb_checkpoints/
+notebook.ipynb
+
+# Env
+.env
+*.env
+
+# Claude
+.claude/
+
+# OS
+.DS_Store

@@ -1,0 +1,12 @@
+# Core
+anthropic>=0.40.0
+
+# Audio playback (for VibeVoice streaming)
+sounddevice>=0.4.6
+numpy>=1.24.0
+
+# VibeVoice WebSocket transport
+websockets>=12.0
+
+# Fallback TTS (offline, no GPU required)
+pyttsx3>=2.90
