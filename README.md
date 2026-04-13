@@ -6,11 +6,58 @@ Stream Claude AI responses directly to your speakers in real-time.
 
 ---
 
-## Requirements
+## Hardware Requirements
 
-- macOS with Apple Silicon (M1/M2/M3/M4) or NVIDIA GPU
+### Mức tối thiểu để chạy được (không realtime)
+
+| Thành phần | Yêu cầu tối thiểu |
+|---|---|
+| CPU | Apple Silicon M1 / Intel i7 gen 8+ |
+| RAM | 8 GB (model chiếm ~4–5 GB khi chạy) |
+| GPU | Không bắt buộc — có thể chạy CPU-only |
+| Disk | 5 GB trống (model download ~2 GB) |
+| Python | 3.9+ |
+| OS | macOS 12+ hoặc Linux (Ubuntu 20.04+) |
+
+### Mức khuyến nghị để đạt realtime (~200ms latency)
+
+| Thành phần | Khuyến nghị |
+|---|---|
+| GPU | **NVIDIA T4 / RTX 3060+** hoặc **Apple M4 Pro** |
+| VRAM / Unified Memory | **8 GB+** (model dùng ~2.5 GB bfloat16 trên CUDA, ~5 GB float32 trên MPS) |
+| RAM hệ thống | **16 GB+** |
+| Disk | 10 GB trống |
+
+### Bảng so sánh thực tế (đo trên câu 20 từ)
+
+| Thiết bị | RTF | First chunk | Ghi chú |
+|---|---|---|---|
+| NVIDIA T4 | ~0.5x | ~200 ms | Realtime ✅ |
+| Apple M4 Pro | ~0.8x | ~200 ms | Realtime ✅ |
+| Apple M1 Pro (16GB) | ~5.9x | ~22 s | Không realtime ⚠️ |
+| CPU-only | >10x | >60 s | Chỉ để test ❌ |
+
+> RTF < 1.0 = realtime (generate nhanh hơn độ dài audio)
+
+### Chú ý về Apple Silicon (Unified Memory)
+
+Apple Silicon không tách biệt RAM và VRAM — cả hai dùng chung một pool gọi là **Unified Memory**.
+Model chạy trên MPS dùng **float32** (thay vì bfloat16 trên CUDA) nên tốn gấp đôi bộ nhớ.
+Máy 8 GB Unified Memory sẽ rất tight; khuyến nghị tối thiểu **16 GB**.
+
+### Không có GPU phù hợp?
+
+Dùng chế độ fallback với **pyttsx3** (offline, CPU-only, không cần GPU):
+```bash
+python3 main.py --fallback "Your question here"
+```
+
+---
+
+## Other Requirements
+
 - Python 3.9+
-- Homebrew
+- Homebrew (macOS)
 
 ---
 
