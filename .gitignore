@@ -24,3 +24,12 @@ notebook.ipynb
 
 # OS
 .DS_Store
+
+# Swift / Xcode
+.build/
+.swiftpm/
+*.xcuserstate
+xcuserdata/
+DerivedData/
+*.app/
+Package.resolved
